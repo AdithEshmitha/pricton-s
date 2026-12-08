@@ -23,7 +23,7 @@ export async function userRegister(req, res) {
             password: hashedPassword
         });
         await newUser.save();
-        return res.status(201).json({ success: true, message: 'User registered successfully' });
+        return res.status(201).json({ success: true, message: 'User registered successfully', user: newUser });
     } catch (error) {
         return res.status(500).json({ success: false, message: 'Internal server error' });
     }
@@ -56,7 +56,7 @@ export async function userLogin(req, res) {
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
-        return res.status(200).json({ success: true, message: 'Login successful' });
+        return res.status(200).json({ success: true, message: 'Login successful', user: user });
     } catch (error) {
         return res.status(500).json({ success: false, message: 'Internal server error' });
     }

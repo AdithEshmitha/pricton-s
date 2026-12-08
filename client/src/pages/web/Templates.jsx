@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
 import romanticElegance from "../../assets/images/templates/romantic-elegance.webp";
@@ -6,6 +6,9 @@ import modernMinimal from "../../assets/images/templates/modern-minimal.webp";
 import midnightRomance from "../../assets/images/templates/midnight-romance.webp";
 import editorialLove from "../../assets/images/templates/editorial-love.webp";
 import eternalBloom from "../../assets/images/templates/eternal-bloom.webp";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
+import { toast } from "react-toastify";
 
 const templateCategories = [
     {
@@ -60,6 +63,11 @@ const fadeUp = {
 };
 
 const Templates = () => {
+
+    const { user } = useContext(AuthContext);
+
+    const navigate = useNavigate();
+
     return (
         <main className="min-h-screen bg-white pb-24 pt-36">
             <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -171,12 +179,21 @@ const Templates = () => {
                                                         Live Demo
                                                     </Link>
 
-                                                    <Link
-                                                        to={`/order?template=${encodeURIComponent(template.name)}`}
+                                                    <button
+                                                        onClick={() => {
+                                                            if (!user) {
+                                                                navigate(`/auth`);
+                                                                toast.error("Please log in to proceed.");
+                                                                return;
+                                                            }
+
+                                                            const msg = `Hi, I'm ${user.fullName} interested in the "${template.name}" template. I want a website built with this template.`;
+                                                            window.open(`https://wa.me/94752554500?text=${encodeURIComponent(msg)}`, "_blank");
+                                                        }}
                                                         className="bg-[#242424] px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-[#bd8981]"
                                                     >
-                                                        Place Order
-                                                    </Link>
+                                                        I Like It
+                                                    </button>
                                                 </div>
                                             </div>
                                         </motion.article>

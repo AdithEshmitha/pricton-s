@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check, Clock, MousePointerClick, GlobeIcon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 import romanticElegance from "../../assets/images/templates/romantic-elegance.webp";
 import modernMinimal from "../../assets/images/templates/modern-minimal.webp";
 import midnightRomance from "../../assets/images/templates/midnight-romance.webp";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 
 const fadeUp = {
     hidden: { opacity: 0, y: 20 },
@@ -37,6 +40,11 @@ const templates = [
 ];
 
 const Home = () => {
+
+    const { user } = useContext(AuthContext);
+
+    const navigate = useNavigate();
+
     return (
         <main className="bg-white text-[#242424]">
 
@@ -214,13 +222,21 @@ const Home = () => {
                                             <ArrowUpRight size={14} />
                                         </Link>
 
-                                        <Link
-                                            to={`/order?template=${encodeURIComponent(template.name)}`}
-                                            className="inline-flex items-center gap-2 bg-[#242424] px-5 py-3 text-[10px] font-medium uppercase tracking-wider text-white transition-colors hover:bg-[#bd8981]"
+                                        <button
+                                            onClick={() => {
+                                                if (!user) {
+                                                    navigate(`/auth`);
+                                                    toast.error("Please log in to proceed.");
+                                                    return;
+                                                }
+
+                                                const msg = `Hi, I'm ${user.fullName} interested in the "${template.name}" template. I want a website built with this template.`;
+                                                window.open(`https://wa.me/94752554500?text=${encodeURIComponent(msg)}`, "_blank");
+                                            }}
+                                            className="bg-[#242424] px-5 py-3 text-xs font-medium text-white transition-colors hover:bg-[#bd8981]"
                                         >
-                                            Place Order
-                                            <ArrowRight size={14} />
-                                        </Link>
+                                            I Like It
+                                        </button>
                                     </div>
                                 </div>
                             </motion.article>

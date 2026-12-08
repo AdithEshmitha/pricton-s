@@ -1,28 +1,28 @@
-import heroImg from "../assets/images/template/hero.jpg";
+import heroImg from "../assets/images/template/hero.webp";
 
-import beginningImg from "../assets/images/template/beginning.jpg";
-import firstMeetingImg from "../assets/images/template/first-meeting.jpg";
-import firstDateImg from "../assets/images/template/first-date.jpg";
-import firstTrip from "../assets/images/template/first-trip.jpg";
-import proposal from "../assets/images/template/proposal.jpg";
-import wedding from "../assets/images/template/wedding.jpg";
+import beginningImg from "../assets/images/template/beginning.webp";
+import firstMeetingImg from "../assets/images/template/first-meeting.webp";
+import firstDateImg from "../assets/images/template/first-date.webp";
+import firstTrip from "../assets/images/template/first-trip.webp";
+import proposal from "../assets/images/template/proposal.webp";
+import wedding from "../assets/images/template/wedding.webp";
 
-import wedding01 from "../assets/images/template/wedding-1.jpg";
-import wedding02 from "../assets/images/template/wedding-2.jpg";
-import wedding03 from "../assets/images/template/wedding-3.jpg";
+import wedding01 from "../assets/images/template/wedding-1.webp";
+import wedding02 from "../assets/images/template/wedding-2.webp";
+import wedding03 from "../assets/images/template/wedding-3.webp";
 
-import gallery01 from "../assets/images/template/gallery-1.jpg";
-import gallery02 from "../assets/images/template/gallery-2.jpg";
-import gallery03 from "../assets/images/template/gallery-3.jpg";
-import gallery04 from "../assets/images/template/gallery-4.jpg";
-import gallery05 from "../assets/images/template/gallery-5.jpg";
-import gallery06 from "../assets/images/template/gallery-6.jpg";
+import gallery01 from "../assets/images/template/gallery-1.webp";
+import gallery02 from "../assets/images/template/gallery-2.webp";
+import gallery03 from "../assets/images/template/gallery-3.webp";
+import gallery04 from "../assets/images/template/gallery-4.webp";
+import gallery05 from "../assets/images/template/gallery-5.webp";
+import gallery06 from "../assets/images/template/gallery-6.webp";
 
-import coffee from "../assets/images/template/coffee.jpg";
-import adventures from "../assets/images/template/adventures.jpg";
-import laughter from "../assets/images/template/laughter.jpg";
+import coffee from "../assets/images/template/coffee.webp";
+import adventures from "../assets/images/template/adventures.webp";
+import laughter from "../assets/images/template/laughter.webp";
 
-import final from "../assets/images/template/final.jpg";
+import final from "../assets/images/template/final.webp";
 
 export const weddingData = [
     {

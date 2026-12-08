@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check, Clock, MousePointerClick, GlobeIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import romanticElegance from "../../assets/images/templates/romantic-elegance.jpg";
-import modernMinimal from "../../assets/images/templates/modern-minimal.jpg";
-import midnightRomance from "../../assets/images/templates/midnight-romance.jpg";
+import romanticElegance from "../../assets/images/templates/romantic-elegance.webp";
+import modernMinimal from "../../assets/images/templates/modern-minimal.webp";
+import midnightRomance from "../../assets/images/templates/midnight-romance.webp";
 
 const fadeUp = {
     hidden: { opacity: 0, y: 20 },

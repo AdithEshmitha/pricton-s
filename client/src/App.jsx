@@ -1,6 +1,7 @@
 // Packages
 import { Route, Routes, useLocation } from "react-router-dom"
 import { useEffect, useState } from "react"
+import { ToastContainer } from "react-toastify"
 
 // Home
 import Home from "./pages/web/Home"
@@ -41,7 +42,9 @@ const App = () => {
 
       {!hideLayout && <Navbar />}
 
+      <ToastContainer />
       <Routes>
+
 
         {/* Main route */}
         <Route path="/" element={<Home />} />

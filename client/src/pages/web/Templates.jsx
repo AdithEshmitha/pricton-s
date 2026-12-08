@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
-import romanticElegance from "../../assets/images/templates/romantic-elegance.jpg";
-import modernMinimal from "../../assets/images/templates/modern-minimal.jpg";
-import midnightRomance from "../../assets/images/templates/midnight-romance.jpg";
-import editorialLove from "../../assets/images/templates/editorial-love.jpg";
-import eternalBloom from "../../assets/images/templates/eternal-bloom.jpg";
+import romanticElegance from "../../assets/images/templates/romantic-elegance.webp";
+import modernMinimal from "../../assets/images/templates/modern-minimal.webp";
+import midnightRomance from "../../assets/images/templates/midnight-romance.webp";
+import editorialLove from "../../assets/images/templates/editorial-love.webp";
+import eternalBloom from "../../assets/images/templates/eternal-bloom.webp";
 
 const templateCategories = [
     {

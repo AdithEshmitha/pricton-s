@@ -1,25 +1,75 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useContext, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, EyeOff, ArrowLeft } from "lucide-react";
+import { toast } from "react-toastify";
+import { AuthContext } from "../../context/AuthContext";
 
 const Auth = () => {
     const [activeTab, setActiveTab] = useState("login");
     const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState("");
+
+    const { login, register } = useContext(AuthContext);
+    const navigate = useNavigate();
 
     const isLogin = activeTab === "login";
 
-    const handleSubmit = (e) => {
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+    });
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+        if (error) setError("");
+    };
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // Authentication API integration will be added here.
+        if (!isLogin && formData.password !== formData.confirmPassword) {
+            toast.error("Passwords do not match");
+            return;
+        }
+
+        try {
+            if (isLogin) {
+                await login(formData.email, formData.password);
+                toast.success("Login successful");
+            } else {
+                await register({
+                    fullName: formData.name,
+                    email: formData.email,
+                    password: formData.password,
+                });
+
+                toast.success("Registration successful");
+            }
+
+            navigate("/");
+        } catch (err) {
+            const message =
+                err?.response?.data?.message ||
+                (isLogin
+                    ? "Login failed. Please check your credentials."
+                    : "Registration failed. Please try again.");
+            toast.error(message);
+            setError(message);
+        }
+    };
+
+    const switchTab = (tab) => {
+        setActiveTab(tab);
+        setShowPassword(false);
+        setError("");
     };
 
     return (
         <main className="flex min-h-screen items-center justify-center bg-[#fafafa] px-5 py-16">
-
             <div className="w-full max-w-md">
-
                 {/* Back to Home */}
                 <Link
                     to="/"
@@ -45,22 +95,17 @@ const Auth = () => {
 
                 {/* Auth Card */}
                 <div className="border border-gray-100 bg-white p-7 shadow-sm sm:p-9">
-
                     {/* Tabs */}
                     <div className="mb-9 grid grid-cols-2 border-b border-gray-100">
                         <button
                             type="button"
-                            onClick={() => {
-                                setActiveTab("login");
-                                setShowPassword(false);
-                            }}
+                            onClick={() => switchTab("login")}
                             className={`relative py-4 text-sm font-medium transition-colors ${isLogin
-                                    ? "text-[#242424]"
-                                    : "text-gray-400 hover:text-gray-600"
+                                ? "text-[#242424]"
+                                : "text-gray-400 hover:text-gray-600"
                                 }`}
                         >
                             Login
-
                             {isLogin && (
                                 <span className="absolute bottom-0 left-0 h-0.5 w-full bg-[#bd8981]" />
                             )}
@@ -68,17 +113,13 @@ const Auth = () => {
 
                         <button
                             type="button"
-                            onClick={() => {
-                                setActiveTab("register");
-                                setShowPassword(false);
-                            }}
+                            onClick={() => switchTab("register")}
                             className={`relative py-4 text-sm font-medium transition-colors ${!isLogin
-                                    ? "text-[#242424]"
-                                    : "text-gray-400 hover:text-gray-600"
+                                ? "text-[#242424]"
+                                : "text-gray-400 hover:text-gray-600"
                                 }`}
                         >
                             Create Account
-
                             {!isLogin && (
                                 <span className="absolute bottom-0 left-0 h-0.5 w-full bg-[#bd8981]" />
                             )}
@@ -108,7 +149,6 @@ const Auth = () => {
 
                             {/* Form */}
                             <form onSubmit={handleSubmit} className="space-y-5">
-
                                 {!isLogin && (
                                     <div>
                                         <label
@@ -122,6 +162,8 @@ const Auth = () => {
                                             id="name"
                                             type="text"
                                             name="name"
+                                            onChange={handleChange}
+                                            value={formData.name}
                                             placeholder="Enter your full name"
                                             autoComplete="name"
                                             required
@@ -142,6 +184,8 @@ const Auth = () => {
                                         id="email"
                                         type="email"
                                         name="email"
+                                        onChange={handleChange}
+                                        value={formData.email}
                                         placeholder="Enter your email address"
                                         autoComplete="email"
                                         required
@@ -173,6 +217,8 @@ const Auth = () => {
                                             id="password"
                                             type={showPassword ? "text" : "password"}
                                             name="password"
+                                            onChange={handleChange}
+                                            value={formData.password}
                                             placeholder="Enter your password"
                                             autoComplete={
                                                 isLogin ? "current-password" : "new-password"
@@ -185,7 +231,9 @@ const Auth = () => {
                                         <button
                                             type="button"
                                             onClick={() => setShowPassword(!showPassword)}
-                                            aria-label={showPassword ? "Hide password" : "Show password"}
+                                            aria-label={
+                                                showPassword ? "Hide password" : "Show password"
+                                            }
                                             className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700"
                                         >
                                             {showPassword ? (
@@ -208,8 +256,10 @@ const Auth = () => {
 
                                         <input
                                             id="confirmPassword"
-                                            type="password"
+                                            type={showPassword ? "text" : "password"}
                                             name="confirmPassword"
+                                            onChange={handleChange}
+                                            value={formData.confirmPassword}
                                             placeholder="Confirm your password"
                                             autoComplete="new-password"
                                             minLength={8}
@@ -234,7 +284,7 @@ const Auth = () => {
                                         Don't have an account?{" "}
                                         <button
                                             type="button"
-                                            onClick={() => setActiveTab("register")}
+                                            onClick={() => switchTab("register")}
                                             className="font-medium text-[#bd8981] hover:underline"
                                         >
                                             Register
@@ -245,7 +295,7 @@ const Auth = () => {
                                         Already have an account?{" "}
                                         <button
                                             type="button"
-                                            onClick={() => setActiveTab("login")}
+                                            onClick={() => switchTab("login")}
                                             className="font-medium text-[#bd8981] hover:underline"
                                         >
                                             Login
@@ -261,7 +311,6 @@ const Auth = () => {
                 <p className="mt-8 text-center text-xs text-gray-400">
                     © {new Date().getFullYear()} PrictonS. All rights reserved.
                 </p>
-
             </div>
         </main>
     );

@@ -1,8 +1,10 @@
-
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
+import { toast } from "react-toastify";
 
 const navLinks = [
     { name: "Home", path: "/" },
@@ -13,6 +15,20 @@ const navLinks = [
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+
+    const { user, loading, logout } = useContext(AuthContext);
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        try {
+            await logout();
+            toast.success("Logged out");
+            setIsOpen(false);
+            navigate("/");
+        } catch (err) {
+            toast.error("Logout failed");
+        }
+    };
 
     return (
         <motion.header
@@ -50,13 +66,33 @@ const Navbar = () => {
                     ))}
                 </div>
 
-                {/* Desktop CTA */}
-                <Link
-                    to="/auth"
-                    className="hidden bg-[#242424] px-7 py-3.5 text-[12px] font-medium tracking-wide text-white transition-colors duration-200 hover:bg-[#bd8981] md:inline-flex"
-                >
-                    Get Started
-                </Link>
+                {/* Desktop Right Side (Auth-aware) */}
+                <div className="hidden items-center gap-4 md:flex">
+                    {loading ? null : user ? (
+                        <>
+                            <Link
+                                to="/profile"
+                                className="text-[14px] font-medium text-[#555555] transition-colors hover:text-[#bd8981]"
+                            >
+                                My Profile
+                            </Link>
+
+                            <button
+                                onClick={handleLogout}
+                                className="bg-[#242424] px-7 py-3.5 text-[12px] font-medium tracking-wide text-white transition-colors duration-200 hover:bg-[#bd8981]"
+                            >
+                                Logout
+                            </button>
+                        </>
+                    ) : (
+                        <Link
+                            to="/auth"
+                            className="bg-[#242424] px-7 py-3.5 text-[12px] font-medium tracking-wide text-white transition-colors duration-200 hover:bg-[#bd8981]"
+                        >
+                            Get Started
+                        </Link>
+                    )}
+                </div>
 
                 {/* Mobile Menu Button */}
                 <button
@@ -94,13 +130,32 @@ const Navbar = () => {
                                 </NavLink>
                             ))}
 
-                            <Link
-                                to="/contact"
-                                onClick={() => setIsOpen(false)}
-                                className="mt-5 bg-[#242424] py-4 text-center text-[12px] font-medium uppercase tracking-wider text-white"
-                            >
-                                Get Started
-                            </Link>
+                            {loading ? null : user ? (
+                                <>
+                                    <Link
+                                        to="/profile"
+                                        onClick={() => setIsOpen(false)}
+                                        className="mt-5 border-b border-gray-100 py-4 text-[15px] font-medium text-[#555555]"
+                                    >
+                                        My Profile
+                                    </Link>
+
+                                    <button
+                                        onClick={handleLogout}
+                                        className="mt-5 bg-[#242424] py-4 text-center text-[12px] font-medium uppercase tracking-wider text-white"
+                                    >
+                                        Logout
+                                    </button>
+                                </>
+                            ) : (
+                                <Link
+                                    to="/auth"
+                                    onClick={() => setIsOpen(false)}
+                                    className="mt-5 bg-[#242424] py-4 text-center text-[12px] font-medium uppercase tracking-wider text-white"
+                                >
+                                    Get Started
+                                </Link>
+                            )}
                         </div>
                     </motion.div>
                 )}
